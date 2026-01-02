@@ -62,7 +62,7 @@ location ~ /\. {
 ##  get参数说明:
 ```
 {
-    "TOKEN": "token", //根目录的.env的API_TOKEN值
+    "TOKEN": "token", //根目录.env的API_TOKEN值
     "PROXY_ADDR": "代理地址",
     "AUTH_KEY": "代理账号",
     "PASSWORD": "代理密码"
@@ -74,7 +74,7 @@ location ~ /\. {
 {
     "MAX_ROUNDS":2, //每个域名需要发布的文章数量 自定义
     "sleep_time":5, //发布间隔时间,单位(秒)
-    "API_TOKEN": "token", //根目录的.env的API_TOKEN值
+    "API_TOKEN": "token", //根目录.env的API_TOKEN值
     "indexnow_key": "indexnow_token", //indexnow的token值,bing的推送
     "indexnow_hosts": ["@", "www", "m"], //域名解析段
     "indexnow_switch": "off", //off为关, on为开

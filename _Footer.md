@@ -1,7 +1,4 @@
 ##  搭建步骤
-
-***
-
 ### 1. 先搭建一个域名.
 <img src="https://github.com/user-attachments/assets/14fdf584-34fb-47ce-93df-6ae4541954e6" width="800" />
 
@@ -63,8 +60,6 @@ location ~ /\. {
 
 
 ##  get参数说明:
-
-***
 ```
 {
     "TOKEN": "token", //根目录的.env的API_TOKEN值
@@ -75,8 +70,6 @@ location ~ /\. {
 ```
 
 ##  post参数说明:
-
-***
 ```
 {
     "MAX_ROUNDS":2, //每个域名需要发布的文章数量 自定义

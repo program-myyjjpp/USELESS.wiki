@@ -57,6 +57,7 @@ location ~ /\. {
 ### 7.TDK配置无误即可运行接口 `get/app.exe`.
 ### 8.注意事项
 * `.env`的`TEMPLATE_MAX_ID`参数为总的模板数量.
+* `.env`的`API_TOKEN`参数为token值,可以自定义,但是get/post需要和这个值一样才能通过.
 * 新增站点直接搭建的站点绑定域名即可.
 * tdk那边的数据以 上什么域名就放什么域名为准, 上了站的域名tdk要清理.
 * get以及post维持原样.

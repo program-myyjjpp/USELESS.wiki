@@ -1,67 +1,32 @@
 ##  搭建步骤
-### 1. 先搭建一个域名.
-<img src="https://github.com/user-attachments/assets/14fdf584-34fb-47ce-93df-6ae4541954e6" width="800" />
 
-```
-php start.php start
-```
-### 2.程序包直接丢这个域名下面.
-### 3.搭建域名的时候生成的数据库信息需要填写到`.env`里面.
-```
-DB_DATABASE=
-DB_USERNAME=
-DB_PASSWORD=
-```
-### 4.配置伪静态.
-<img src="https://github.com/user-attachments/assets/774ead47-8450-44ad-8dc2-05735e9d12d8" width="800" />
-
-```
-location ^~ / {
-  proxy_set_header Host $http_host;
-  proxy_set_header X-Forwarded-For $remote_addr;
-  proxy_set_header X-Forwarded-Proto $scheme;
-  proxy_set_header X-Real-IP $remote_addr;
-  proxy_http_version 1.1;
-  proxy_set_header Connection "";
-  if (!-f $request_filename){
-      proxy_pass http://127.0.0.1:8788;
-  }
-}
-location ~ \.php$ {
-  return 404;
-}
-location ~ ^/\.well-known/ {
-allow all;
-}
-location ~ /\. {
-  return 404;
-}
-```
-### 5.设置运行目录.
-<img src="https://github.com/user-attachments/assets/b112dd77-8eed-4e89-b8a2-c77f3e59ad82" width="800" />
-
-```
-/public
-```
-### 6.TDK路径为 `/public/resource/tdk.txt`.
+### 1.TDK配置
+* 路径:`/www/demo/program/public/resource/tdk.txt`
 * 格式:
   ```
   顶级域名||标题||关键词1,关键词2,关键词3,关键词4||描述||备案号||logo标题
   ```
 * TDK注意事项:
-> 1.关键词数量必须>=4,并且“,”分割.
+> 1.关键词数量必须>=4,并且“,”分割(英文逗号).
 
 > 2.备案号可以为空.
 
 > 3.不支持双后缀域名.
-### 7.TDK配置无误即可运行接口 `get/app.exe`.
-### 8.注意事项
-* `.env`的`TEMPLATE_MAX_ID`参数为总的模板数量.
-* `.env`的`API_TOKEN`参数为token值,可以自定义,但是get/post需要和这个值一样才能通过.
-* 新增站点直接搭建的站点绑定域名即可.
-* tdk那边的数据以 上什么域名就放什么域名为准, 上了站的域名tdk要清理.
-* get以及post维持原样.
-* 域名是否需要ssl自行决定,需要就自己手动申请证书即可.
+### 2.搭建站点
+* 需要搭建的域名放入`/www/domain.txt`,顶级域名,一行一个,域名小写.
+### 3.终端接口
+* tdk配置无误即可终端运行接口( cert 为证书):
+```
+python3 /www/api.py
+```
+```
+python3 /www/cert.py
+```
+#### 注意事项
+* `.env`的`API_TOKEN`参数为token值,可以自定义,但是get/post包里面的config.json`TOKEN`参数需要和这个值相同才能通过.
+* `/www/demo/program/public/resource`为素材包,可以自定义,但是需要根据初始数据来模仿,比如什么符号间隔等等.
+* 素材包是什么类型,前端就展现什么类型的站点.
+* 跑证书脚本的时候,默认是当前服务器所有的域名.
 ##  get参数说明:
 ```
 {

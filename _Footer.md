@@ -1,7 +1,7 @@
 ##  搭建步骤
 
 ## 1.TDK配置
-* 路径:`/www/demo/program/public/resource/tdk.txt`
+* 路径:`admin.com/public/resource/tdk.txt`
 * 格式:
   ```
   顶级域名||标题||关键词1,关键词2,关键词3,关键词4||描述||备案号||logo标题
@@ -13,19 +13,28 @@
 
 > 3.不支持双后缀域名.
 ## 2.搭建站点
-* 需要搭建的域名放入`/www/script/domain.txt`,顶级域名,一行一个,域名小写.
-## 3.终端接口
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/f39eaaa2-9de0-447a-a088-29a5a2b6ee06" />
+
+```
+domain.com,www.domain,m.domain|1|0|0|82
+```
+* 这里就不多做解释了,自己看图片下面的文档.
+## 3.配置/www/useless
+* 需要搭建的域名放domain.txt(注意:放顶级域名).
+* 上什么域名,就放什么域名.
+* 跑了下面的api.py后,这个位置会生成一个数据库的映射`domain_db_map.txt`文档,这个文档拒绝做任何操作.
+## 4.终端接口
 * tdk配置无误即可终端运行接口( cert 为证书):
 ```
-python3 /www/api.py
+python3 /www/useless/api.py
 ```
 ```
-python3 /www/cert.py
+python3 /www/useless/cert.py
 ```
 #### 注意事项
-* `.env`的`API_TOKEN`参数为token值,可以自定义,但是get/post包里面的config.json`TOKEN`参数需要和这个值相同才能通过.
+* token的定义位置在`admin.com/.env`里面的`API_TOKEN`参数.
 * 上多少域名就放多少域名的tdk,别什么我上100个站放1个tdk,意思准备剩下的99个站要每个站点去手动操作么.
-* `/www/demo/program/public/resource`为素材包,可以自定义,但是需要根据初始数据来模仿,比如什么符号间隔等等.
+* `admin.com/public/resource`为素材包,可以自定义,但是需要根据初始数据来模仿,比如什么符号间隔等等.
 * 素材包是什么类型,前端就展现什么类型的站点.
 * 跑证书脚本的时候,默认是当前服务器所有的域名.
 ##  3.get参数说明:
